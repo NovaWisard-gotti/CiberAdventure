@@ -36,7 +36,7 @@ object MissionSeed {
             1, "Evitar revelar ubicaciones exactas en tiempo real protege a tu familia."),
         q(3, ModuleKeys.PASSWORD,
             "Estás creando una contraseña nueva para tu cuenta del juego. ¿Cuál es más segura?",
-            listOf("TuNombre2015", "Az7$vLmQ2!", "12345678"),
+            listOf("TuNombre2015", "Az7\$vLmQ2!", "12345678"),
             1, "Una contraseña fuerte combina mayúsculas, minúsculas, números y símbolos, sin datos personales."),
         q(4, ModuleKeys.PASSWORD,
             "Tu contraseña actual es el nombre de tu mascota. ¿Qué deberías hacer?",

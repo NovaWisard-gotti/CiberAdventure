@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -103,8 +102,7 @@ fun PasswordPlayScreen(userId: Long, container: AppContainer, onBack: () -> Unit
                         LinearProgressIndicator(
                             progress = { (result.score / 100f).coerceIn(0f, 1f) },
                             color = barColor,
-                            modifier = Modifier.fillMaxWidth().padding(top = 6.dp).height(10.dp),
-                            shape = RoundedCornerShape(8.dp)
+                            modifier = Modifier.fillMaxWidth().padding(top = 6.dp).height(10.dp)
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         CriteriaRow("Al menos ${challenge.minLength} caracteres", result.meetsMinLength)
