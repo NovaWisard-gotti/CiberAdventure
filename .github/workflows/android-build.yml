@@ -1,0 +1,64 @@
+name: Android CI - CiberAdventure
+
+# Se ejecuta automáticamente al hacer push o abrir un pull request hacia main.
+# También puede lanzarse manualmente desde la pestaña "Actions" de GitHub.
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compilar, testear y generar APK debug
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Dar permisos de ejecución a gradlew
+        run: chmod +x gradlew
+
+      - name: Configurar caché de Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Limpiar proyecto
+        run: ./gradlew clean
+
+      - name: Ejecutar pruebas unitarias (JVM)
+        run: ./gradlew testDebugUnitTest
+
+      - name: Ejecutar análisis de lint
+        run: ./gradlew lintDebug
+
+      - name: Compilar APK de depuración
+        run: ./gradlew assembleDebug
+
+      - name: Publicar reporte de pruebas (siempre, incluso si fallan)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: app/build/reports/tests/
+
+      - name: Publicar reporte de lint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-results
+          path: app/build/reports/lint-results-debug.html
+
+      - name: Publicar APK generado
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CiberAdventure-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk

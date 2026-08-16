@@ -1,0 +1,35 @@
+package pe.edu.ciberadventure.ui.navigation
+
+/** Rutas de navegación de la app. Todas las pantallas con datos de usuario reciben userId. */
+object Routes {
+    const val PROFILE_SELECT = "profile_select"
+    const val HOME = "home/{userId}"
+    const val MODULE_HOME = "module_home/{userId}/{moduleKey}"
+    const val PRIVACY_PLAY = "privacy_play/{userId}"
+    const val PASSWORD_PLAY = "password_play/{userId}"
+    const val MESSAGES_PLAY = "messages_play/{userId}"
+    const val NEWS_PLAY = "news_play/{userId}"
+    const val PERMISSIONS_PLAY = "permissions_play/{userId}"
+    const val CYBER_PLAY = "cyber_play/{userId}"
+    const val MISSION_INTRO = "mission_intro/{userId}"
+    const val MISSION_PLAY = "mission_play/{userId}/{sessionId}"
+    const val MISSION_RESULT = "mission_result/{userId}/{sessionId}"
+    const val PROFILE_STATS = "profile_stats/{userId}"
+    const val BADGES = "badges/{userId}"
+    const val CERTIFICATE = "certificate/{userId}"
+
+    fun home(userId: Long) = "home/$userId"
+    fun moduleHome(userId: Long, moduleKey: String) = "module_home/$userId/$moduleKey"
+    fun privacyPlay(userId: Long) = "privacy_play/$userId"
+    fun passwordPlay(userId: Long) = "password_play/$userId"
+    fun messagesPlay(userId: Long) = "messages_play/$userId"
+    fun newsPlay(userId: Long) = "news_play/$userId"
+    fun permissionsPlay(userId: Long) = "permissions_play/$userId"
+    fun cyberPlay(userId: Long) = "cyber_play/$userId"
+    fun missionIntro(userId: Long) = "mission_intro/$userId"
+    fun missionPlay(userId: Long, sessionId: Long) = "mission_play/$userId/$sessionId"
+    fun missionResult(userId: Long, sessionId: Long) = "mission_result/$userId/$sessionId"
+    fun profileStats(userId: Long) = "profile_stats/$userId"
+    fun badges(userId: Long) = "badges/$userId"
+    fun certificate(userId: Long) = "certificate/$userId"
+}
