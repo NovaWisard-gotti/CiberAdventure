@@ -1,5 +1,6 @@
 package pe.edu.ciberadventure.data
 
+import android.app.Application
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.test.runTest
@@ -24,8 +25,9 @@ import pe.edu.ciberadventure.data.repository.GameplayCoordinator
  * insignias. Cubre casos límite como el doble toque rápido y la unicidad
  * de las insignias.
  */
+/** Application genérica: aísla estas pruebas del seeder en segundo plano de CiberAdventureApp. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@Config(sdk = [34], application = Application::class)
 class GameplayCoordinatorTest {
 
     private lateinit var db: AppDatabase

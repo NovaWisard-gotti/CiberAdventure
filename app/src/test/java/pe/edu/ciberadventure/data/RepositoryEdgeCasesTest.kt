@@ -1,5 +1,6 @@
 package pe.edu.ciberadventure.data
 
+import android.app.Application
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.flow.first
@@ -22,8 +23,9 @@ import pe.edu.ciberadventure.data.repository.PrivacyRepository
 import pe.edu.ciberadventure.data.repository.UserRepository
 
 /** Casos límite de los repositorios: listas vacías, usuarios nuevos, texto demasiado largo. */
+/** Application genérica: aísla estas pruebas del seeder en segundo plano de CiberAdventureApp. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@Config(sdk = [34], application = Application::class)
 class RepositoryEdgeCasesTest {
 
     private lateinit var db: AppDatabase

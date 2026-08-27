@@ -8,6 +8,7 @@
         propios de Compose) y no se solicitan permisos reales del sistema.
     -->
     <application
+        android:name=".CiberAdventureApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

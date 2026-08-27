@@ -1,5 +1,6 @@
 package pe.edu.ciberadventure.data
 
+import android.app.Application
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.test.runTest
@@ -25,8 +26,15 @@ import pe.edu.ciberadventure.data.local.seed.PrivacySeed
  * Pruebas REALES de Room sobre una base de datos en memoria (sin necesidad
  * de emulador), usando Robolectric para simular el entorno Android.
  */
+/**
+ * Usa una Application genérica (no CiberAdventureApp) para que estas pruebas
+ * queden aisladas de la base de datos real en disco y del seeder en segundo
+ * plano que dispara Application.onCreate() en un dispositivo real: ambos
+ * corriendo a la vez contra Robolectric hacían colisionar el pool de
+ * conexiones simulado de SQLite ("Illegal connection pointer").
+ */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@Config(sdk = [34], application = Application::class)
 class DatabaseSeederTest {
 
     private lateinit var db: AppDatabase
