@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import pe.edu.ciberadventure.di.AppContainer
 import pe.edu.ciberadventure.ui.components.AppCard
+import pe.edu.ciberadventure.ui.theme.GreenSuccess
 import pe.edu.ciberadventure.util.GenericViewModelFactory
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -54,7 +55,10 @@ fun BadgesScreen(userId: Long, container: AppContainer, onBack: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             items(badges) { item ->
-                AppCard {
+                AppCard(
+                    containerColor = if (item.earned) GreenSuccess.copy(alpha = 0.14f) else null,
+                    borderColor = if (item.earned) GreenSuccess.copy(alpha = 0.5f) else null
+                ) {
                     Column {
                         Text(if (item.earned) item.badge.iconEmoji else "🔒", fontSize = 32.sp)
                         Text(
@@ -67,6 +71,8 @@ fun BadgesScreen(userId: Long, container: AppContainer, onBack: () -> Unit) {
                         Text(
                             if (item.earned) "✅ Obtenida" else "Aún no obtenida",
                             style = MaterialTheme.typography.bodyMedium,
+                            color = if (item.earned) GreenSuccess else MaterialTheme.colorScheme.onSurface,
+                            fontWeight = if (item.earned) FontWeight.Bold else FontWeight.Normal,
                             modifier = Modifier.padding(top = 6.dp)
                         )
                     }

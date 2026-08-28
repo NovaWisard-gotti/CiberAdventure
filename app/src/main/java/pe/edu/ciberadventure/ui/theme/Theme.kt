@@ -1,7 +1,6 @@
 package pe.edu.ciberadventure.ui.theme
 
 import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -36,7 +35,10 @@ private val DarkColors = darkColorScheme(
 
 @Composable
 fun CiberAdventureTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    // Fijo en claro a propósito: la identidad visual de la app (colores por
+    // módulo, insignias, etc.) no debe cambiar según el modo oscuro/claro
+    // del sistema del dispositivo.
+    darkTheme: Boolean = false,
     dynamicColor: Boolean = false, // se prioriza la identidad visual propia sobre Material You
     content: @Composable () -> Unit
 ) {

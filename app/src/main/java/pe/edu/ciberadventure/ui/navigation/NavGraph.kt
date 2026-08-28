@@ -55,7 +55,10 @@ fun CiberAdventureNavGraph(container: AppContainer) {
                     }
                 },
                 onOpenStats = { navController.navigate(Routes.profileStats(userId)) },
-                onOpenBadges = { navController.navigate(Routes.badges(userId)) }
+                onOpenBadges = { navController.navigate(Routes.badges(userId)) },
+                onSwitchProfile = {
+                    navController.navigate(Routes.PROFILE_SELECT) { popUpTo(0) }
+                }
             )
         }
 

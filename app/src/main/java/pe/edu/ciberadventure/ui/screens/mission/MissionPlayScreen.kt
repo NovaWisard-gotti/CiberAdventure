@@ -23,10 +23,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import pe.edu.ciberadventure.data.local.seed.ModuleKeys
 import pe.edu.ciberadventure.di.AppContainer
 import pe.edu.ciberadventure.ui.components.AppCard
 import pe.edu.ciberadventure.ui.components.FeedbackBanner
 import pe.edu.ciberadventure.ui.components.LoadingState
+import pe.edu.ciberadventure.ui.components.ModuleBackdrop
 import pe.edu.ciberadventure.ui.components.PrimaryButton
 import pe.edu.ciberadventure.util.GenericViewModelFactory
 
@@ -49,62 +51,62 @@ fun MissionPlayScreen(
     }
 
     Scaffold { padding ->
-        Column(
-            modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp).verticalScroll(rememberScrollState())
-        ) {
-            if (state.loading || state.questions.isEmpty()) {
+        ModuleBackdrop(moduleKey = ModuleKeys.MISSION, modifier = Modifier.padding(padding)) {
+            if (state.loading || state.questions.isEmpty() || state.finished) {
                 LoadingState()
-                return@Scaffold
-            }
-            if (state.finished) {
-                LoadingState()
-                return@Scaffold
-            }
+            } else {
+                val question = state.questions[state.currentIndex]
+                val displayOrder = state.displayOrders.getOrNull(state.currentIndex).orEmpty()
 
-            val question = state.questions[state.currentIndex]
-            Text(
-                "Pregunta ${state.currentIndex + 1} de ${state.questions.size}",
-                style = MaterialTheme.typography.bodyMedium
-            )
-            LinearProgressIndicator(
-                progress = { (state.currentIndex).toFloat() / state.questions.size.toFloat() },
-                modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            AppCard {
-                Text(question.situationText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium)
-            }
-            Spacer(modifier = Modifier.height(16.dp))
-
-            question.options.forEachIndexed { index, optionText ->
-                val selected = state.selectedOption
-                val isThisCorrect = index == question.correctOptionIndex
-                if (selected == null) {
-                    OutlinedButton(
-                        onClick = { viewModel.submitAnswer(index) },
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-                    ) { Text(optionText) }
-                } else {
-                    val colors = when {
-                        index == selected && isThisCorrect -> ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
-                        index == selected && !isThisCorrect -> ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
-                        isThisCorrect -> ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
-                        else -> ButtonDefaults.outlinedButtonColors()
+                Column(
+                    modifier = Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState())
+                ) {
+                    Text(
+                        "Pregunta ${state.currentIndex + 1} de ${state.questions.size}",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    LinearProgressIndicator(
+                        progress = { (state.currentIndex).toFloat() / state.questions.size.toFloat() },
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    AppCard {
+                        Text(question.situationText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium)
                     }
-                    Button(
-                        onClick = {}, enabled = false, colors = colors,
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-                    ) { Text(optionText) }
-                }
-            }
+                    Spacer(modifier = Modifier.height(16.dp))
 
-            if (state.selectedOption != null && state.isCorrect != null) {
-                Spacer(modifier = Modifier.height(16.dp))
-                FeedbackBanner(isCorrect = state.isCorrect!!, explanation = question.explanation)
-                Spacer(modifier = Modifier.height(16.dp))
-                val isLast = state.currentIndex == state.questions.size - 1
-                PrimaryButton(text = if (isLast) "Ver resultado 🏁" else "Siguiente pregunta ➡️") {
-                    viewModel.nextQuestion()
+                    state.displayOptions.forEachIndexed { index, optionText ->
+                        val selected = state.selectedOption
+                        val originalIndex = displayOrder.getOrNull(index)
+                        val isThisCorrect = originalIndex == question.correctOptionIndex
+                        if (selected == null) {
+                            OutlinedButton(
+                                onClick = { viewModel.submitAnswer(index) },
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                            ) { Text(optionText) }
+                        } else {
+                            val colors = when {
+                                index == selected && isThisCorrect -> ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+                                index == selected && !isThisCorrect -> ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                                isThisCorrect -> ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+                                else -> ButtonDefaults.outlinedButtonColors()
+                            }
+                            Button(
+                                onClick = {}, enabled = false, colors = colors,
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                            ) { Text(optionText) }
+                        }
+                    }
+
+                    if (state.selectedOption != null && state.isCorrect != null) {
+                        Spacer(modifier = Modifier.height(16.dp))
+                        FeedbackBanner(isCorrect = state.isCorrect!!, explanation = question.explanation)
+                        Spacer(modifier = Modifier.height(16.dp))
+                        val isLast = state.currentIndex == state.questions.size - 1
+                        PrimaryButton(text = if (isLast) "Ver resultado 🏁" else "Siguiente pregunta ➡️") {
+                            viewModel.nextQuestion()
+                        }
+                    }
                 }
             }
         }

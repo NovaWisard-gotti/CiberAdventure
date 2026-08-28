@@ -13,13 +13,19 @@ import pe.edu.ciberadventure.data.repository.MissionRepository
 data class MissionPlayUiState(
     val loading: Boolean = true,
     val questions: List<FinalMission> = emptyList(),
+    /** Orden de presentación de las opciones de cada pregunta (uno por pregunta), para no repetir siempre el mismo patrón. */
+    val displayOrders: List<List<Int>> = emptyList(),
     val currentIndex: Int = 0,
     val selectedOption: Int? = null,
     val isCorrect: Boolean? = null,
     val correctSoFar: Int = 0,
     val finished: Boolean = false,
     val newBadges: List<Badge> = emptyList()
-)
+) {
+    private val currentQuestion: FinalMission? get() = questions.getOrNull(currentIndex)
+    private val currentDisplayOrder: List<Int> get() = displayOrders.getOrNull(currentIndex) ?: emptyList()
+    val displayOptions: List<String> get() = currentDisplayOrder.map { currentQuestion?.options?.get(it).orEmpty() }
+}
 
 class MissionPlayViewModel(
     private val userId: Long,
@@ -33,19 +39,24 @@ class MissionPlayViewModel(
     init {
         viewModelScope.launch {
             val questions = repository.getAllQuestions()
-            _state.value = _state.value.copy(loading = false, questions = questions)
+            _state.value = _state.value.copy(
+                loading = false,
+                questions = questions,
+                displayOrders = questions.map { it.options.indices.toList().shuffled() }
+            )
         }
     }
 
-    fun submitAnswer(optionIndex: Int) {
+    fun submitAnswer(displayIndex: Int) {
         val current = _state.value
         if (current.selectedOption != null) return
         val question = current.questions.getOrNull(current.currentIndex) ?: return
+        val originalIndex = current.displayOrders.getOrNull(current.currentIndex)?.getOrNull(displayIndex) ?: return
         viewModelScope.launch {
-            val result = repository.submitAnswer(userId, sessionId, question, optionIndex)
-            val isCorrect = optionIndex == question.correctOptionIndex
+            val result = repository.submitAnswer(userId, sessionId, question, originalIndex)
+            val isCorrect = originalIndex == question.correctOptionIndex
             _state.value = current.copy(
-                selectedOption = optionIndex,
+                selectedOption = displayIndex,
                 isCorrect = isCorrect,
                 correctSoFar = current.correctSoFar + if (isCorrect) 1 else 0,
                 newBadges = result.newBadges

@@ -28,11 +28,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import pe.edu.ciberadventure.data.local.seed.ModuleKeys
 import pe.edu.ciberadventure.di.AppContainer
 import pe.edu.ciberadventure.ui.components.AppCard
 import pe.edu.ciberadventure.ui.components.EmptyState
 import pe.edu.ciberadventure.ui.components.FeedbackBanner
 import pe.edu.ciberadventure.ui.components.LoadingState
+import pe.edu.ciberadventure.ui.components.ModuleBackdrop
 import pe.edu.ciberadventure.ui.components.PrimaryButton
 import pe.edu.ciberadventure.ui.theme.GreenSuccess
 import pe.edu.ciberadventure.ui.theme.RedAlert
@@ -54,8 +56,9 @@ fun MessagesPlayScreen(userId: Long, container: AppContainer, onBack: () -> Unit
             )
         }
     ) { padding ->
+        ModuleBackdrop(moduleKey = ModuleKeys.MESSAGES, modifier = Modifier.padding(padding)) {
         Column(
-            modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp).verticalScroll(rememberScrollState())
+            modifier = Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState())
         ) {
             when {
                 state.loading -> LoadingState()
@@ -103,6 +106,7 @@ fun MessagesPlayScreen(userId: Long, container: AppContainer, onBack: () -> Unit
                     }
                 }
             }
+        }
         }
     }
 }
